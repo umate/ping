@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleName</key>
+	<string>Ping</string>
+	<key>CFBundleDisplayName</key>
+	<string>Ping</string>
+	<key>CFBundleExecutable</key>
+	<string>Ping</string>
+	<key>CFBundleIconFile</key>
+	<string>Ping</string>
+	<key>ATSApplicationFontsPath</key>
+	<string>Fonts</string>
+	<key>CFBundleIdentifier</key>
+	<string>studio.art.ping</string>
+	<key>CFBundleVersion</key>
+	<string>0.1</string>
+	<key>CFBundleShortVersionString</key>
+	<string>0.1</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>13.0</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Ping checks your router to tell Wi‑Fi problems from internet provider problems.</string>
+	<key>LSUIElement</key>
+	<true/>
+	<key>SUFeedURL</key>
+	<string>https://github.com/umate/ping/releases/latest/download/appcast.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>oH4kxLDf9rPCGJHdHFkAo5Vs+B+vvQaPYCFPJtHLL+4=</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+</dict>
+</plist>

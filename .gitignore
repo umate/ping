@@ -1,0 +1,13 @@
+# Build output
+.build/
+build/
+
+# macOS
+.DS_Store
+
+# Local agent notes
+AGENTS.md
+CLAUDE.md
+
+# Design mocks and icon exports, kept locally
+assets/
