@@ -73,5 +73,9 @@ check-version:
 check-pushed:
 	@test -z "$$(git status --porcelain)" && git fetch -q origin main && test "$$(git rev-parse HEAD)" = "$$(git rev-parse origin/main)" || { echo "release from a clean, pushed main"; exit 1; }
 
+# Landing page: static files in web/, served by Cloudflare Workers (wrangler.jsonc). First run asks you to log in.
+site:
+	npx wrangler deploy
+
 .NOTPARALLEL:
-.PHONY: build install install-built run notarized appcast release check-version check-pushed
+.PHONY: build install install-built run notarized appcast release check-version check-pushed site

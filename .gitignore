@@ -1,6 +1,7 @@
 # Build output
 .build/
 build/
+.wrangler/
 
 # macOS
 .DS_Store

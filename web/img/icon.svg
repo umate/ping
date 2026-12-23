@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72">
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#2A2E36"/><stop offset="1" stop-color="#121418"/></linearGradient>
+    <rect id="c" width="6.1" height="6.1" rx="1.1"/>
+  </defs>
+  <rect width="72" height="72" rx="16" fill="url(#bg)"/>
+  <g fill="#fff" fill-opacity=".06"><use href="#c" x="48.3" y="9.8"/><use href="#c" x="25.2" y="17.5"/><use href="#c" x="32.9" y="17.5"/><use href="#c" x="40.6" y="17.5"/><use href="#c" x="25.2" y="25.2"/><use href="#c" x="32.9" y="25.2"/><use href="#c" x="40.6" y="25.2"/><use href="#c" x="48.3" y="32.9"/><use href="#c" x="25.2" y="40.6"/><use href="#c" x="32.9" y="40.6"/><use href="#c" x="40.6" y="40.6"/><use href="#c" x="48.3" y="40.6"/><use href="#c" x="25.2" y="48.3"/><use href="#c" x="32.9" y="48.3"/><use href="#c" x="40.6" y="48.3"/><use href="#c" x="48.3" y="48.3"/><use href="#c" x="25.2" y="56.0"/><use href="#c" x="32.9" y="56.0"/><use href="#c" x="40.6" y="56.0"/><use href="#c" x="48.3" y="56.0"/></g>
+  <g fill="#34C76F"><use href="#c" x="17.5" y="9.8"/><use href="#c" x="25.2" y="9.8"/><use href="#c" x="32.9" y="9.8"/><use href="#c" x="40.6" y="9.8"/><use href="#c" x="17.5" y="17.5"/><use href="#c" x="48.3" y="17.5"/><use href="#c" x="17.5" y="25.2"/><use href="#c" x="48.3" y="25.2"/><use href="#c" x="17.5" y="32.9"/><use href="#c" x="25.2" y="32.9"/><use href="#c" x="32.9" y="32.9"/><use href="#c" x="40.6" y="32.9"/><use href="#c" x="17.5" y="40.6"/></g>
+  <g fill="#E2AE1F"><use href="#c" x="17.5" y="48.3"/></g>
+  <g fill="#fff"><use href="#c" x="17.5" y="56.0"/></g>
+</svg>

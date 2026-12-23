@@ -1,0 +1,7 @@
+// Cloudflare Workers serves the static landing page in web/ (no Worker script).
+{
+  "name": "ping",
+  "compatibility_date": "2026-12-22",
+  "routes": [{ "pattern": "ping.artstudio.dev", "custom_domain": true }],
+  "assets": { "directory": "./web" }
+}

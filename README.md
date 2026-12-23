@@ -22,6 +22,7 @@ Needs macOS 13+ and Xcode.
 make run                  # build and open without installing
 make install              # copy to ~/Applications, link it into /Applications and open it
 make release VERSION=1.0  # signed, notarized GitHub release + Sparkle appcast
+make site                 # deploy the landing page in web/ to Cloudflare
 ```
 
 Set `DEVELOPMENT_TEAM=<team ID>` to sign with your Apple Development identity, so macOS
