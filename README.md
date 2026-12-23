@@ -1,3 +1,5 @@
+![Ping: know when your internet is about to let you down. A macOS menu bar app that checks your connection every second and shows the last three minutes at a glance.](docs/readme-splash.png)
+
 # Ping
 
 A macOS menu bar app that shows whether your internet is working and how good it is.
