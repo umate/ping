@@ -18,6 +18,7 @@ build:
 	ditto $(SPARKLE)/Sparkle.xcframework/macos-arm64_x86_64/Sparkle.framework $(BUILT)/Contents/Frameworks/Sparkle.framework
 	$(if $(VERSION),plutil -replace CFBundleShortVersionString -string $(VERSION) $(BUILT)/Contents/Info.plist)
 	$(if $(VERSION),plutil -replace CFBundleVersion -string $(VERSION) $(BUILT)/Contents/Info.plist)
+	rm -f $(BUILT)/Contents/CodeResources # the last release's notarization ticket
 	# Sparkle's helpers ship with Sparkle's signature; they need ours, inside-out.
 	for p in XPCServices/Installer.xpc XPCServices/Downloader.xpc Autoupdate Updater.app; do \
 		$(SIGN) --preserve-metadata=entitlements $(BUILT)/Contents/Frameworks/Sparkle.framework/Versions/B/$$p || exit 1; done
@@ -43,20 +44,24 @@ run: build
 	for i in $$(seq 50); do pgrep -x Ping >/dev/null || break; sleep 0.1; done
 	open $(BUILT)
 
-# Everything in a release except publishing: build/Ping-<version>.zip, signed, notarized and stapled.
-# Needs DEVELOPMENT_TEAM, a Developer ID Application certificate, and notary credentials stored once with
+# Everything in a release except publishing: build/Ping.dmg, signed, notarized and stapled.
+# Needs uv, DEVELOPMENT_TEAM, a Developer ID Application certificate, and notary credentials stored once with
 # `xcrun notarytool store-credentials reel-notary --apple-id <email> --team-id <team>` (shared with Reel and Folio).
 notarized: IDENTITY = Developer ID Application
 notarized: SIGN_FLAGS = -o runtime --timestamp
-notarized: check-version build
-	ditto -c -k --keepParent $(BUILT) build/Ping-$(VERSION).zip
-	xcrun notarytool submit build/Ping-$(VERSION).zip --keychain-profile reel-notary --wait
-	xcrun stapler staple $(BUILT) # fails unless Apple accepted the upload
-	ditto -c -k --keepParent $(BUILT) build/Ping-$(VERSION).zip # re-zip with the ticket
+notarized: check-version build dmg
 
-# Sparkle feed for the zip, signed with the EdDSA key in the login Keychain (account "ping").
+# Wraps the last build in an installer window (macos/dmg). Apple's approval covers the app inside too.
+dmg:
+	uvx dmgbuild@2.0.0 -s macos/dmg/settings.py Ping build/Ping.dmg
+	codesign -f -s "Developer ID Application" --timestamp build/Ping.dmg
+	xcrun notarytool submit build/Ping.dmg --keychain-profile reel-notary --wait
+	xcrun stapler staple build/Ping.dmg # fails unless Apple accepted the upload
+	xcrun stapler staple $(BUILT)
+
+# Sparkle feed for the disk image, signed with the EdDSA key in the login Keychain (account "ping").
 appcast: check-version
-	mkdir -p build/updates-$(VERSION) && cp build/Ping-$(VERSION).zip build/updates-$(VERSION)/
+	mkdir -p build/updates-$(VERSION) && cp build/Ping.dmg build/updates-$(VERSION)/
 	$(SPARKLE)/bin/generate_appcast --account ping build/updates-$(VERSION) --download-url-prefix https://github.com/$(REPO)/releases/download/v$(VERSION)/
 	# A missing or mismatched key only prints a warning, but installed apps would reject the update.
 	grep -q sparkle:edSignature= build/updates-$(VERSION)/appcast.xml
@@ -64,7 +69,7 @@ appcast: check-version
 # Public download on GitHub Releases: `make release VERSION=1.0`, from a clean, pushed main (the tag is made on the
 # remote's main). Uses the umate account in gh without switching the active one.
 release: check-version check-pushed notarized appcast
-	GH_TOKEN=$$(gh auth token --user umate) gh release create v$(VERSION) build/Ping-$(VERSION).zip build/updates-$(VERSION)/appcast.xml --repo $(REPO) --title "Ping $(VERSION)" --generate-notes
+	GH_TOKEN=$$(gh auth token --user umate) gh release create v$(VERSION) build/Ping.dmg build/updates-$(VERSION)/appcast.xml --repo $(REPO) --title "Ping $(VERSION)" --generate-notes
 	$(MAKE) install-built
 
 check-version:
@@ -78,4 +83,4 @@ site:
 	npx wrangler deploy
 
 .NOTPARALLEL:
-.PHONY: build install install-built run notarized appcast release check-version check-pushed site
+.PHONY: build install install-built run notarized dmg appcast release check-version check-pushed site

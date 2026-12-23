@@ -21,7 +21,7 @@ Needs macOS 13+ and Xcode.
 ```sh
 make run                  # build and open without installing
 make install              # copy to ~/Applications, link it into /Applications and open it
-make release VERSION=1.0  # signed, notarized GitHub release + Sparkle appcast
+make release VERSION=1.0  # signed, notarized Ping.dmg on GitHub Releases + Sparkle appcast (needs uv)
 make site                 # deploy the landing page in web/ to Cloudflare
 ```
 
